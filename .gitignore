@@ -36,6 +36,15 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local postgres cluster (development)
+/.pgdata
+/public/media
+/dev.log
+/backups
+
+# production media bind-mount (path A: persisted on host, not in repo)
+/data
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

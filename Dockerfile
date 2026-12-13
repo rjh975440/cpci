@@ -6,6 +6,8 @@
 #
 # pnpm 11 通过 npm 安装（不用 corepack），因为 corepack 内置的 codepack
 # 在 Node 20 上会触发 ERR_UNKNOWN_BUILTIN_MODULE。
+# pnpm registry 强制用淘宝 npmmirror，否则腾讯云节点从 npmjs.org 下载
+# 会被限速到 KB/s 级然后超时。
 #
 # 关键约束：Payload 的 `next build` 会连接数据库拉取/推送 schema，
 # 所以构建期必须能访问一个"活着的"数据库。做法：
@@ -18,6 +20,7 @@
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 RUN npm install -g pnpm@11.10.0
+RUN pnpm config set registry https://registry.npmmirror.com
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
@@ -25,6 +28,7 @@ RUN pnpm install --frozen-lockfile
 FROM node:22-bookworm-slim AS builder
 WORKDIR /app
 RUN npm install -g pnpm@11.10.0
+RUN pnpm config set registry https://registry.npmmirror.com
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # .dockerignore 已排除 node_modules / .next / public/media / .env 等，

@@ -43,6 +43,18 @@ ENV NEXT_PUBLIC_SERVER_URL=${NEXT_PUBLIC_SERVER_URL}
 ENV PAYLOAD_PUBLIC_SERVER_URL=${NEXT_PUBLIC_SERVER_URL}
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SERVER_URL}
 ENV NODE_ENV=production
+
+# Payload 3 连接全新空库时不会自动建表（schema auto-sync 只在运行期生效）。
+# 这里显式 init Payload 一次，让 postgres adapter 创建所有 collections 对应的表，
+# 然后 Next.js 的 Server Components 在 next build 阶段才能正常查询数据。
+RUN timeout 60 node --input-type=module -e "
+import { getPayload } from 'payload';
+import config from './payload.config.js';
+const payload = await getPayload({ config });
+console.log('[init] Payload ready, schema should be synced');
+await payload.destroy();
+"
+
 RUN pnpm build
 
 # ---------- 3. 运行 ----------

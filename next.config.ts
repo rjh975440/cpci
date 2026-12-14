@@ -17,7 +17,7 @@ if (process.env.NODE_ENV === "production") {
 }
 
 const nextConfig: NextConfig = {
-  cacheComponents: false,
+  cacheComponents: true,
   partialPrefetching: true,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

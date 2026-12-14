@@ -10,7 +10,7 @@ import { artworkImage, panoramaImage } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
-export const ensureStatic = "navigation";
+export const ensureStatic = "force-dynamic";
 
 export async function generateStaticParams() {
   const { tours } = await getCms();

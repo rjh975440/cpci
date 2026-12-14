@@ -6,7 +6,7 @@ import { imageUrl } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
-export const ensureStatic = "navigation";
+export const ensureStatic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
